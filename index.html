@@ -94,11 +94,11 @@
       border-right: 1px solid rgba(255, 255, 255, 0.1);
       padding: 0.75rem;
     }
-    @media (min-width: 1024px) {
-      #app-shell > div { display: flex; flex-direction: row; }
-      #app-shell > div > aside:first-child { width: 16rem; flex-shrink: 0; }
-      #app-shell > div > aside:last-child { width: 18rem; flex-shrink: 0; border-left: 1px solid rgba(255, 255, 255, 0.1); border-right: none; }
-      #app-shell > div > main { flex: 1; }
+    @media (min-width: 768px) {
+      #app-shell > div { display: flex; flex-direction: row; align-items: stretch; }
+      #app-shell > div > aside:first-child { width: 15.5rem; flex-shrink: 0; }
+      #app-shell > div > main { flex: 1 1 0%; min-width: 0; display: flex; flex-direction: column; }
+      #app-shell > div > aside:last-child { width: 17.5rem; flex-shrink: 0; border-left: 1px solid rgba(255, 255, 255, 0.1); border-right: none; }
     }
     ::-webkit-scrollbar {
       width: 6px;
@@ -186,6 +186,8 @@
         </div>
       </div>
 
+      <div id="global-announcement-banner" class="hidden px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold"></div>
+
       <div class="flex items-center gap-2.5 flex-wrap">
         <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#1a182c] border border-amber-500/30">
           <span class="text-base">🪙</span>
@@ -222,13 +224,13 @@
     </header>
 
     <!-- Main 3-Column Body -->
-    <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+    <div class="flex-1 flex flex-col md:flex-row min-h-0">
 
-      <!-- Left Navigation Sidebar (Always Visible) -->
-      <aside class="w-full lg:w-64 bg-[#0d0c18] border-b lg:border-b-0 lg:border-r border-white/10 p-3 flex flex-col justify-between shrink-0">
+      <!-- Left Navigation Sidebar (Always Pinned & Visible) -->
+      <aside class="w-full md:w-64 bg-[#0d0c18] border-b md:border-b-0 md:border-r border-white/10 p-3 flex flex-col justify-between shrink-0 z-20">
         <div>
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 px-3 mb-2">NightHub Channels</div>
-          <nav class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <nav class="flex md:flex-col gap-1.5 overflow-x-auto pb-1 md:pb-0">
             <button data-tab="chat" onclick="switchTab('chat')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600/20 text-white border border-indigo-500/40 shrink-0">
               <span>💬</span><span>General Chat</span>
             </button>
@@ -237,6 +239,9 @@
             </button>
             <button data-tab="slope" onclick="switchTab('slope')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 shrink-0">
               <span>🟢</span><span>3D Slope Arcade</span>
+            </button>
+            <button data-tab="moregames" onclick="switchTab('moregames')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 shrink-0">
+              <span>🕹️</span><span>More Games</span>
             </button>
             <button data-tab="pets" onclick="switchTab('pets')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 shrink-0">
               <span>🥚</span><span>Pet Shop &amp; Eggs</span>
@@ -288,7 +293,7 @@
           <div id="chat-messages" class="flex-1 p-5 overflow-y-auto space-y-3 min-h-[340px] max-h-[calc(100vh-230px)]"></div>
 
           <form onsubmit="sendChatMessage(event)" class="p-4 border-t border-white/10 bg-[#0e0d19] flex items-center gap-3">
-            <input id="chat-input" type="text" placeholder="Send a message to #general-chat..." class="flex-1 px-4 py-3 rounded-xl bg-[#161526] border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
+            <input id="chat-input" type="text" autocomplete="off" placeholder="Send a message to #general-chat..." class="flex-1 px-4 py-3 rounded-xl bg-[#161526] border border-white/10 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500" />
             <button type="submit" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-lg transition">Send</button>
           </form>
         </section>
@@ -371,7 +376,7 @@
               <div class="text-4xl mb-2">🟢</div>
               <h3 id="slope-overlay-title" class="text-xl font-black text-white tracking-tight">NEON 3D SLOPE</h3>
               <p id="slope-overlay-sub" class="text-xs text-slate-300 max-w-sm mt-1.5">Use <span class="text-emerald-300 font-bold">A / D</span>, <span class="text-emerald-300 font-bold">Left / Right Arrows</span>, or the touch buttons below to steer down the endless neon slope.</p>
-              <button onclick="startSlopeGame()" class="mt-5 px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-sm font-black shadow-lg shadow-emerald-500/25 transition">
+              <button type="button" onclick="startSlopeGame()" class="mt-5 px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-sm font-black shadow-lg shadow-emerald-500/25 transition">
                 PLAY SLOPE
               </button>
             </div>
@@ -380,17 +385,118 @@
           <!-- Touch & Mouse Controls for Mobile / Chromebooks -->
           <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
             <button
+              type="button"
               onmousedown="slopeKeys.left = true" onmouseup="slopeKeys.left = false" onmouseleave="slopeKeys.left = false"
               ontouchstart="slopeKeys.left = true" ontouchend="slopeKeys.left = false"
               class="py-3.5 rounded-2xl bg-[#131221] hover:bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-sm font-extrabold select-none">
               ⬅️ Steer Left (A)
             </button>
             <button
+              type="button"
               onmousedown="slopeKeys.right = true" onmouseup="slopeKeys.right = false" onmouseleave="slopeKeys.right = false"
               ontouchstart="slopeKeys.right = true" ontouchend="slopeKeys.right = false"
               class="py-3.5 rounded-2xl bg-[#131221] hover:bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-sm font-extrabold select-none">
               Steer Right (D) ➡️
             </button>
+          </div>
+        </section>
+
+        <!-- TAB: MORE GAMES (POPULAR ARCADE COLLECTION CONNECTED TO COINS) -->
+        <section id="tab-moregames" class="tab-panel hidden p-5 overflow-y-auto space-y-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">🕹️ More Popular Arcade Games</h2>
+            <p class="text-xs text-slate-400">Play 5 classic fan-favorite games! Every point converts straight into NightHub Coins multiplied by your equipped pet.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Game 1: Neon Snake -->
+            <div class="p-5 rounded-2xl bg-[#131221] border border-white/10 flex flex-col items-center">
+              <div class="w-full flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-white">🐍 Neon Cyber Snake</h3>
+                  <p class="text-[11px] text-slate-400">Eat glowing orbs to grow &amp; earn multiplied coins!</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">Score: <span id="snake-score">0</span></span>
+              </div>
+              <canvas id="snake-canvas" width="280" height="280" class="rounded-xl bg-black/70 border border-white/10"></canvas>
+              <div class="grid grid-cols-3 gap-1.5 mt-3 w-44">
+                <div></div>
+                <button type="button" onclick="setSnakeDir(0,-1)" class="py-2 rounded-lg bg-white/10 hover:bg-indigo-600 text-xs font-bold">⬆️</button>
+                <div></div>
+                <button type="button" onclick="setSnakeDir(-1,0)" class="py-2 rounded-lg bg-white/10 hover:bg-indigo-600 text-xs font-bold">⬅️</button>
+                <button type="button" onclick="setSnakeDir(0,1)" class="py-2 rounded-lg bg-white/10 hover:bg-indigo-600 text-xs font-bold">⬇️</button>
+                <button type="button" onclick="setSnakeDir(1,0)" class="py-2 rounded-lg bg-white/10 hover:bg-indigo-600 text-xs font-bold">➡️</button>
+              </div>
+              <button type="button" onclick="startSnakeGame()" class="mt-3 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Start Neon Snake</button>
+            </div>
+
+            <!-- Game 2: Cyber Flappy + Reflex Reaction -->
+            <div class="space-y-4">
+              <div class="p-5 rounded-2xl bg-[#131221] border border-white/10 flex flex-col items-center">
+                <div class="w-full flex items-center justify-between mb-2">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-white">🚀 Cyber Jet Hopper</h3>
+                    <p class="text-[11px] text-slate-400">Click or press Space to fly through laser gates!</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-extrabold">Gates: <span id="flappy-score">0</span></span>
+                </div>
+                <canvas id="flappy-canvas" width="320" height="190" onclick="flapCyberJet()" class="w-full max-w-[340px] rounded-xl bg-black/70 border border-white/10 cursor-pointer"></canvas>
+                <button type="button" onclick="startFlappyGame()" class="mt-3 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold">Launch Cyber Jet</button>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-[#131221] border border-white/10">
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="text-sm font-extrabold text-white">⚡ Lightning Reflex Test</h3>
+                  <span id="reflex-best" class="text-[11px] font-bold text-amber-300">Fastest: -- ms</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mb-3">Wait for the box to turn GREEN, then click immediately for instant coins!</p>
+                <button id="reflex-box" type="button" onclick="handleReflexClick()" class="w-full py-5 rounded-xl bg-slate-800 border border-white/10 text-xs font-extrabold text-white transition">
+                  Click Here to Start Reflex Test
+                </button>
+              </div>
+            </div>
+
+            <!-- Game 3: Neon Brick Breaker -->
+            <div class="p-5 rounded-2xl bg-[#131221] border border-white/10 flex flex-col items-center">
+              <div class="w-full flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-white">🧱 Neon Brick Breaker</h3>
+                  <p class="text-[11px] text-slate-400">Move mouse or use buttons to smash all neon blocks!</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-extrabold">Bricks: <span id="breaker-score">0</span></span>
+              </div>
+              <canvas id="breaker-canvas" width="320" height="220" onmousemove="moveBreakerPaddle(event)" class="w-full max-w-[340px] rounded-xl bg-black/70 border border-white/10 cursor-crosshair"></canvas>
+              <div class="grid grid-cols-2 gap-2 w-full mt-2">
+                <button type="button" onclick="nudgeBreakerPaddle(-32)" class="py-2 rounded-lg bg-white/10 hover:bg-purple-600 text-xs font-bold">⬅️ Left</button>
+                <button type="button" onclick="nudgeBreakerPaddle(32)" class="py-2 rounded-lg bg-white/10 hover:bg-purple-600 text-xs font-bold">Right ➡️</button>
+              </div>
+              <button type="button" onclick="startBreakerGame()" class="mt-2.5 w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold">Start Brick Breaker</button>
+            </div>
+
+            <!-- Game 4: Cyber Memory Matrix -->
+            <div class="p-5 rounded-2xl bg-[#131221] border border-white/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-white">🧠 Cyber Memory Matrix</h3>
+                    <p class="text-[11px] text-slate-400">Repeat the glowing tile pattern to level up your multiplier!</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-extrabold">Level: <span id="memory-level">1</span></span>
+                </div>
+                <div id="memory-grid" class="grid grid-cols-3 gap-2.5 my-3">
+                  <button type="button" data-mem="0" onclick="pressMemoryTile(0)" class="mem-tile h-16 rounded-xl bg-slate-800/90 border border-white/10 transition"></button>
+                  <button type="button" data-mem="1" onclick="pressMemoryTile(1)" class="mem-tile h-16 rounded-xl bg-slate-800/90 border border-white/10 transition"></button>
+                  <button type="button" data-mem="2" onclick="pressMemoryTile(2)" class="mem-tile h-16 rounded-xl bg-slate-800/90 border border-white/10 transition"></button>
+                  <button type="button" data-mem="3" onclick="pressMemoryTile(3)" class="mem-tile h-16 rounded-xl bg-slate-800/90 border border-white/10 transition"></button>
+                  <button type="button" data-mem="4" onclick="pressMemoryTile(4)" class="mem-tile h-16 rounded-xl bg-slate-800/90 border border-white/10 transition"></button>
+                  <button type="button" data-mem="5" onclick="pressMemoryTile(5)" class="mem-tile h-16 rounded-xl bg-slate-800/90 border border-white/10 transition"></button>
+                  <button type="button" data-mem="6" onclick="pressMemoryTile(6)" class="mem-tile h-16 rounded-xl bg-slate-800/90 border border-white/10 transition"></button>
+                  <button type="button" data-mem="7" onclick="pressMemoryTile(7)" class="mem-tile h-16 rounded-xl bg-slate-800/90 border border-white/10 transition"></button>
+                  <button type="button" data-mem="8" onclick="pressMemoryTile(8)" class="mem-tile h-16 rounded-xl bg-slate-800/90 border border-white/10 transition"></button>
+                </div>
+              </div>
+              <button type="button" onclick="startMemoryGame()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">Start Memory Matrix</button>
+            </div>
           </div>
         </section>
 
@@ -431,15 +537,15 @@
         <!-- TAB: LUCKY SPIN WHEEL -->
         <section id="tab-wheel" class="tab-panel hidden p-5 overflow-y-auto flex flex-col items-center justify-center text-center">
           <h2 class="text-lg font-extrabold text-white">🎡 NightHub Lucky Spin Wheel</h2>
-          <p class="text-xs text-slate-400 mt-1 mb-5">Spin for massive Coin jackpots or the ultra-rare 0.1% NightHub Overlord (100Bx)!</p>
+          <p class="text-xs text-slate-400 mt-1 mb-5">Costs <span class="text-amber-300 font-bold">10,000 Coins</span> per spin! Win massive Coin jackpots or the ultra-rare 0.1% NightHub Overlord (100Bx)!</p>
 
           <div class="relative inline-flex items-center justify-center">
             <div class="absolute -top-3 z-10 text-2xl">🔻</div>
             <canvas id="spin-wheel-canvas" width="300" height="300" class="rounded-full border-4 border-indigo-500/40 shadow-2xl"></canvas>
           </div>
 
-          <button onclick="spinLuckyWheel()" class="mt-6 px-8 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-sm font-black shadow-xl transition">
-            SPIN WHEEL (FREE)
+          <button type="button" onclick="spinLuckyWheel()" class="mt-6 px-8 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-sm font-black shadow-xl transition">
+            SPIN WHEEL (🪙 10,000 COINS)
           </button>
         </section>
 
@@ -581,41 +687,23 @@
           </div>
 
           <div class="p-5 rounded-2xl bg-[#131221] border border-white/10 space-y-3">
-            <h3 class="text-sm font-extrabold text-white">🕵️ Browser Tab Disguise (Tab Cloak)</h3>
-            <p class="text-xs text-slate-400">Switch the browser tab title and icon instantly.</p>
+            <div>
+              <h3 class="text-sm font-extrabold text-white">🕵️ Browser Tab Disguise (Tab Cloak)</h3>
+              <p class="text-xs text-slate-400">Switch the browser tab title and icon instantly.</p>
+            </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <button onclick="applyTabCloak('classroom')" class="p-3 rounded-xl bg-emerald-950/50 hover:bg-emerald-900/60 border border-emerald-500/30 text-xs font-bold text-emerald-200">📚 Google Classroom</button>
-              <button onclick="applyTabCloak('docs')" class="p-3 rounded-xl bg-blue-950/50 hover:bg-blue-900/60 border border-blue-500/30 text-xs font-bold text-blue-200">📄 Google Docs</button>
-              <button onclick="applyTabCloak('newtab')" class="p-3 rounded-xl bg-slate-800/70 hover:bg-slate-700/70 border border-white/15 text-xs font-bold text-slate-200">🌐 New Tab</button>
-              <button onclick="applyTabCloak('default')" class="p-3 rounded-xl bg-indigo-950/50 hover:bg-indigo-900/60 border border-indigo-500/30 text-xs font-bold text-indigo-200">🌙 NightHub Default</button>
+              <button type="button" onclick="applyTabCloak('classroom')" class="py-2.5 px-3 rounded-xl bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-500/30 text-emerald-200 text-xs font-bold">📚 Google Classroom</button>
+              <button type="button" onclick="applyTabCloak('docs')" class="py-2.5 px-3 rounded-xl bg-sky-950/60 hover:bg-sky-900/60 border border-sky-500/30 text-sky-200 text-xs font-bold">📄 Google Docs</button>
+              <button type="button" onclick="applyTabCloak('newtab')" class="py-2.5 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-bold">🌐 New Tab</button>
+              <button type="button" onclick="applyTabCloak('default')" class="py-2.5 px-3 rounded-xl bg-indigo-950/60 hover:bg-indigo-900/60 border border-indigo-500/30 text-indigo-200 text-xs font-bold">🌙 NightHub Default</button>
             </div>
           </div>
         </section>
 
       </main>
 
-      <!-- Right Sidebar: NightHub Members -->
-      <aside class="w-full lg:w-72 bg-[#0d0c18] border-t lg:border-t-0 lg:border-l border-white/10 p-4 flex flex-col shrink-0">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">NightHub Members</span>
-          <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">LIVE</span>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2 mb-4">
-          <div class="p-2.5 rounded-xl bg-[#141324] border border-white/10 text-center">
-            <div id="count-joined" class="text-sm font-black text-white">1</div>
-            <div class="text-[9px] font-bold text-slate-400 uppercase">Joined</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-[#141324] border border-emerald-500/25 text-center">
-            <div id="count-online" class="text-sm font-black text-emerald-400">1</div>
-            <div class="text-[9px] font-bold text-emerald-400/80 uppercase">Online</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-[#141324] border border-white/10 text-center">
-            <div id="count-offline" class="text-sm font-black text-slate-400">0</div>
-            <div class="text-[9px] font-bold text-slate-500 uppercase">Offline</div>
-          </div>
-        </div>
-
+      <!-- Right Sidebar: NightHub Members (Joined / Online / Offline) -->
+      <aside id="members-right-sidebar" class="w-full md:w-72 bg-[#0d0c18] border-t md:border-t-0 md:border-l border-white/10 p-4 flex flex-col shrink-0">
         <div class="space-y-4 overflow-y-auto flex-1">
           <div>
             <div id="online-list-label" class="text-[10px] font-extrabold uppercase text-emerald-400 mb-1.5">ONLINE — 1</div>
@@ -634,15 +722,16 @@
   <!-- ======================================================================= -->
   <!-- 4. OWNER COMMANDS MODAL                                                 -->
   <!-- ======================================================================= -->
-  <div id="owner-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-lg bg-[#141324] border border-amber-500/40 rounded-3xl p-6 shadow-2xl space-y-4">
+  <div id="owner-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg bg-[#141324] border border-amber-500/40 rounded-3xl p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-black text-amber-300">👑 Owner Command Panel</h3>
-        <button onclick="closeOwnerModal()" class="text-xs font-bold text-slate-400 hover:text-white">✕ Close</button>
+        <button type="button" onclick="closeOwnerModal()" class="text-xs font-bold text-slate-400 hover:text-white">✕ Close</button>
       </div>
 
-      <div>
-        <label class="block text-xs font-bold text-slate-300 mb-1">Select Member</label>
+      <div class="space-y-2">
+        <label class="block text-xs font-bold text-slate-300">🔍 Search or Select Member</label>
+        <input id="owner-target-search" type="text" oninput="filterOwnerTargets()" placeholder="Type username to search & auto-select..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-amber-500/30 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
         <select id="owner-target-select" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/10 text-xs text-white"></select>
       </div>
 
@@ -650,11 +739,11 @@
         <div class="p-3 rounded-xl bg-black/30 border border-white/10 space-y-2">
           <label class="block text-[11px] font-bold text-amber-300">Grant Coins</label>
           <input id="owner-coins-input" type="number" value="1000000" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-white/10 text-xs text-white" />
-          <button onclick="executeOwnerAction('give_coins')" class="w-full py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">Give Coins</button>
+          <button type="button" onclick="executeOwnerAction('give_coins')" class="w-full py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">Give Coins</button>
         </div>
 
         <div class="p-3 rounded-xl bg-black/30 border border-white/10 space-y-2">
-          <label class="block text-[11px] font-bold text-indigo-300">Assign Role</label>
+          <label class="block text-[11px] font-bold text-indigo-300">Assign Staff Role</label>
           <select id="owner-role-select" class="w-full px-3 py-2 rounded-lg bg-black/50 border border-white/10 text-xs text-white">
             <option value="Member">Member</option>
             <option value="Moderator">Moderator</option>
@@ -663,19 +752,36 @@
             <option value="Co-Founder">Co-Founder</option>
             <option value="Co-Owner">Co-Owner</option>
           </select>
-          <button onclick="executeOwnerAction('set_role')" class="w-full py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">Set Role</button>
+          <button type="button" onclick="executeOwnerAction('set_role')" class="w-full py-2 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">Set Role</button>
         </div>
       </div>
 
-      <button onclick="executeOwnerAction('give_overlord')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-purple-600 text-white text-xs font-extrabold">
+      <button type="button" onclick="executeOwnerAction('give_overlord')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-purple-600 text-white text-xs font-extrabold">
         👑 Grant 100Bx NightHub Overlord Pet
       </button>
 
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button type="button" onclick="executeOwnerAction('unlock_all_pets')" class="py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold">🐾 All 17 Pets</button>
+        <button type="button" onclick="executeOwnerAction('give_all_coins')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">🌧️ Rain Coins All</button>
+        <button type="button" onclick="executeOwnerAction('add_playtime')" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">⏱️ +1h Playtime</button>
+        <button type="button" onclick="executeOwnerAction('reset_coins')" class="py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">🪙 Reset Coins</button>
+        <button type="button" onclick="executeOwnerAction('clear_chat')" class="py-2 rounded-xl bg-rose-900/80 hover:bg-rose-800 text-rose-200 text-xs font-bold">🧹 Clear Chat</button>
+        <button type="button" onclick="executeOwnerAction('kick_offline')" class="py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold">⚡ Kick Offline</button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-black/30 border border-white/10 space-y-2">
+        <label class="block text-[11px] font-bold text-amber-300">📢 Global Top Banner Announcement</label>
+        <div class="flex gap-2">
+          <input id="owner-announce-input" type="text" placeholder="Type server announcement (leave empty to hide)..." class="flex-1 px-3 py-2 rounded-lg bg-black/50 border border-white/10 text-xs text-white" />
+          <button type="button" onclick="executeOwnerAction('announce')" class="px-3.5 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold">Post</button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button onclick="executeOwnerAction('ban')" class="py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Ban</button>
-        <button onclick="executeOwnerAction('unban')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Unban</button>
-        <button onclick="executeOwnerAction('mute')" class="py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">Mute</button>
-        <button onclick="executeOwnerAction('unmute')" class="py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Unmute</button>
+        <button type="button" onclick="executeOwnerAction('ban')" class="py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Ban</button>
+        <button type="button" onclick="executeOwnerAction('unban')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Unban</button>
+        <button type="button" onclick="executeOwnerAction('mute')" class="py-2 rounded-xl bg-amber-600 text-white text-xs font-bold">Mute</button>
+        <button type="button" onclick="executeOwnerAction('unmute')" class="py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Unmute</button>
       </div>
     </div>
   </div>
@@ -1046,108 +1152,97 @@
       if (tabId === 'friends') renderFriendsAndDMs();
       if (tabId === 'wheel') drawWheel();
       if (tabId === 'settings') renderSettings();
-      if (tabId === 'slope') initSlopeScene();
-    }
-
-    function renderAvatarHTML(user, sizeClass = 'w-9 h-9 text-xs') {
-      if (user && user.avatar) {
-        return `<img src="${escapeHTML(user.avatar)}" alt="${escapeHTML(user.username)}" class="${sizeClass} rounded-xl object-cover border border-white/15 shrink-0" onerror="this.style.display='none'">`;
+      if (tabId === 'slope') setTimeout(initSlopeScene, 30);
+      if (tabId === 'moregames') {
+        drawSnakeBoard();
+        drawFlappyBoard();
+        drawBreakerBoard();
       }
-      const initials = (user && user.username ? user.username.slice(0, 2) : 'NH').toUpperCase();
-      return `<div class="${sizeClass} rounded-xl bg-indigo-600/30 border border-indigo-400/30 flex items-center justify-center font-extrabold text-indigo-200 shrink-0">${escapeHTML(initials)}</div>`;
     }
 
-    function getRoleBadgeHTML(role) {
-      if (role === 'Owner') return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40">👑 Owner</span>`;
-      if (STAFF_ROLES.includes(role)) return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-500/20 text-indigo-300 border border-indigo-400/40">🛡️ ${escapeHTML(role)}</span>`;
-      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/5 text-slate-400 border border-white/10">Member</span>`;
+    function renderAvatarHTML(user, sizeClass = 'w-8 h-8 text-xs') {
+      if (user && user.avatar) {
+        return `<img src="${user.avatar}" alt="${escapeHTML(user.username)}" class="${sizeClass} rounded-xl object-cover border border-white/15 shrink-0" />`;
+      }
+      const initials = ((user && user.username) ? user.username.slice(0, 2) : 'NH').toUpperCase();
+      return `<div class="${sizeClass} rounded-xl bg-indigo-600/40 border border-indigo-400/30 flex items-center justify-center font-extrabold text-indigo-200 shrink-0">${escapeHTML(initials)}</div>`;
     }
 
     function refreshAllUI() {
       const me = getCurrentUser();
       if (!me) return;
 
-      if (me.banned && !isOwnerUser(me)) {
-        document.getElementById('app-shell').classList.add('hidden');
-        document.getElementById('banned-screen').classList.remove('hidden');
-        return;
-      }
-
-      const pet = getPetById(me.equippedPet);
-      document.getElementById('header-coins').textContent = formatNumber(me.coins);
-      document.getElementById('header-pet-name').textContent = pet.name;
-      document.getElementById('header-pet-mult').textContent = `${formatMultiplier(pet.mult)} Boost`;
-      document.getElementById('header-username').textContent = me.username;
-      document.getElementById('header-role').textContent = me.role;
-      document.getElementById('header-avatar-wrap').innerHTML = renderAvatarHTML(me, 'w-8 h-8 text-xs');
-
-      const ownerBtn = document.getElementById('owner-cmd-btn');
-      const staffBtn = document.getElementById('staff-cmd-btn');
-      if (isOwnerUser(me)) {
-        ownerBtn.classList.remove('hidden');
-        staffBtn.classList.add('hidden');
-      } else if (isStaffUser(me)) {
-        ownerBtn.classList.add('hidden');
-        staffBtn.classList.remove('hidden');
-      } else {
-        ownerBtn.classList.add('hidden');
-        staffBtn.classList.add('hidden');
-      }
-
-      const incomingCount = friendRequests.filter(r => r.to === currentUsername && r.status === 'pending').length;
-      const friendBadge = document.getElementById('friend-req-badge');
-      if (friendBadge) {
-        if (incomingCount > 0) {
-          friendBadge.textContent = incomingCount;
-          friendBadge.classList.remove('hidden');
+      const bannerEl = document.getElementById('global-announcement-banner');
+      const savedBanner = localStorage.getItem('nighthub_global_banner') || '';
+      if (bannerEl) {
+        if (savedBanner) {
+          bannerEl.textContent = `📢 ${savedBanner}`;
+          bannerEl.classList.remove('hidden');
         } else {
-          friendBadge.classList.add('hidden');
+          bannerEl.classList.add('hidden');
         }
       }
 
-      renderChatMessages();
+      const pet = getPetById(me.equippedPet);
+      const coinsEl = document.getElementById('header-coins');
+      if (coinsEl) coinsEl.textContent = formatNumber(me.coins || 0);
+      const petNameEl = document.getElementById('header-pet-name');
+      if (petNameEl) petNameEl.textContent = pet.name;
+      const petMultEl = document.getElementById('header-pet-mult');
+      if (petMultEl) petMultEl.textContent = `${formatMultiplier(pet.mult)} Boost`;
+
+      const userEl = document.getElementById('header-username');
+      if (userEl) userEl.textContent = me.username;
+      const roleEl = document.getElementById('header-role');
+      if (roleEl) roleEl.textContent = me.role;
+      const avatarWrap = document.getElementById('header-avatar-wrap');
+      if (avatarWrap) avatarWrap.innerHTML = renderAvatarHTML(me, 'w-8 h-8 text-xs');
+
+      const ownerBtn = document.getElementById('owner-cmd-btn');
+      if (ownerBtn) ownerBtn.classList.toggle('hidden', !isOwnerUser(me));
+      const staffBtn = document.getElementById('staff-cmd-btn');
+      if (staffBtn) staffBtn.classList.toggle('hidden', isOwnerUser(me) || !isStaffUser(me));
+
+      const pendingCount = friendRequests.filter(r => r.to === currentUsername && r.status === 'pending').length;
+      const badgeEl = document.getElementById('friend-req-badge');
+      if (badgeEl) {
+        badgeEl.textContent = String(pendingCount);
+        badgeEl.classList.toggle('hidden', pendingCount === 0);
+      }
+
+      renderChat();
       renderMembersSidebar();
       renderPetShop();
-      renderLinks();
       renderLeaderboard();
+      renderLinks();
       renderRoleApplications();
       renderFriendsAndDMs();
       renderSettings();
     }
-    window.refreshAllUI = refreshAllUI;
 
-    // =========================================================================
-    // GENERAL CHAT
-    // =========================================================================
-    function renderChatMessages() {
-      const container = document.getElementById('chat-messages');
-      if (!container) return;
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      if (!box) return;
       if (!chatMessages.length) {
-        container.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12">
-            <div class="text-4xl mb-3">🌙</div>
-            <h3 class="text-sm font-bold text-white">No messages in #general-chat yet</h3>
-            <p class="text-xs text-slate-500 mt-1">Be the first to say hello to the NightHub community!</p>
-          </div>`;
+        box.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">No messages yet. Say hello to NightHub!</div>`;
         return;
       }
-
-      container.innerHTML = chatMessages.map(msg => {
-        const sender = usersDB[msg.userKey] || { username: msg.username, role: msg.role || 'Member', avatar: '' };
+      box.innerHTML = chatMessages.slice(-80).map(m => {
+        const sender = usersDB[m.userKey] || { username: m.username, role: m.role || 'Member', avatar: '' };
         return `
-          <div class="flex items-start gap-3 p-3 rounded-2xl bg-[#131221] border border-white/5 hover:border-white/10 transition">
-            ${renderAvatarHTML(sender, 'w-9 h-9 text-xs')}
+          <div class="flex items-start gap-3 p-3 rounded-2xl bg-[#131221] border border-white/5">
+            ${renderAvatarHTML(sender, 'w-8 h-8 text-xs')}
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-bold text-white">${escapeHTML(sender.username)}</span>
-                ${getRoleBadgeHTML(sender.role)}
-                <span class="text-[10px] text-slate-500">${escapeHTML(msg.time || '')}</span>
+                <span class="text-xs font-extrabold text-white">${escapeHTML(sender.username)}</span>
+                <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-indigo-500/20 text-indigo-300">${escapeHTML(sender.role)}</span>
+                <span class="text-[10px] text-slate-500">${escapeHTML(m.time || '')}</span>
               </div>
-              <p class="text-xs text-slate-200 mt-1 break-words leading-relaxed">${escapeHTML(msg.text)}</p>
+              <p class="text-xs text-slate-200 mt-1 break-words">${escapeHTML(m.text)}</p>
             </div>
           </div>`;
       }).join('');
-      container.scrollTop = container.scrollHeight;
+      box.scrollTop = box.scrollHeight;
     }
 
     function sendChatMessage(e) {
@@ -1155,13 +1250,12 @@
       const me = getCurrentUser();
       if (!me) return;
       if (me.muted && !isOwnerUser(me)) {
-        showToast('You are currently muted by staff.', 'error');
+        showToast('You are muted in chat.', 'error');
         return;
       }
       const input = document.getElementById('chat-input');
-      const text = input.value.trim();
+      const text = (input.value || '').trim();
       if (!text) return;
-
       chatMessages.push({
         id: 'msg_' + Date.now(),
         userKey: currentUsername,
@@ -1170,136 +1264,134 @@
         text,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       });
-      if (chatMessages.length > 150) chatMessages = chatMessages.slice(-150);
       saveJSON(KEY_CHAT, chatMessages);
       input.value = '';
-      renderChatMessages();
+      renderChat();
     }
 
-    // =========================================================================
-    // MEMBERS SIDEBAR
-    // =========================================================================
     function renderMembersSidebar() {
       const allUsers = Object.values(usersDB);
-      const onlineUsers = allUsers.filter(u => u.online);
-      const offlineUsers = allUsers.filter(u => !u.online);
+      const now = Date.now();
+      const onlineUsers = allUsers.filter(u => u.online && (now - (u.lastSeen || 0) < 30000 || u.username.toLowerCase() === currentUsername));
+      const offlineUsers = allUsers.filter(u => !onlineUsers.includes(u));
 
-      document.getElementById('count-joined').textContent = allUsers.length;
-      document.getElementById('count-online').textContent = onlineUsers.length;
-      document.getElementById('count-offline').textContent = offlineUsers.length;
-      document.getElementById('online-list-label').textContent = `ONLINE — ${onlineUsers.length}`;
-      document.getElementById('offline-list-label').textContent = `OFFLINE — ${offlineUsers.length}`;
+      const cJoined = document.getElementById('count-joined');
+      const cOnline = document.getElementById('count-online');
+      const cOffline = document.getElementById('count-offline');
+      if (cJoined) cJoined.textContent = String(allUsers.length);
+      if (cOnline) cOnline.textContent = String(onlineUsers.length);
+      if (cOffline) cOffline.textContent = String(offlineUsers.length);
 
-      const renderItem = (u, isOnline) => `
-        <div class="flex items-center justify-between gap-2 p-2 rounded-xl hover:bg-white/5 transition">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="relative">
-              ${renderAvatarHTML(u, 'w-8 h-8 text-[11px]')}
-              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#0d0c18] ${isOnline ? 'bg-emerald-400' : 'bg-slate-600'}"></span>
-            </div>
+      const onLabel = document.getElementById('online-list-label');
+      const offLabel = document.getElementById('offline-list-label');
+      if (onLabel) onLabel.textContent = `ONLINE — ${onlineUsers.length}`;
+      if (offLabel) offLabel.textContent = `OFFLINE — ${offlineUsers.length}`;
+
+      const renderMemberRow = (u, isOnline) => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-white/5 border border-white/5">
+          <div class="flex items-center gap-2 min-w-0">
+            ${renderAvatarHTML(u, 'w-7 h-7 text-[10px]')}
             <div class="min-w-0">
               <div class="text-xs font-bold text-white truncate">${escapeHTML(u.username)}</div>
-              <div class="text-[10px] font-semibold ${u.role === 'Owner' ? 'text-amber-400' : STAFF_ROLES.includes(u.role) ? 'text-indigo-400' : 'text-slate-500'}">${escapeHTML(u.role)}</div>
+              <div class="text-[10px] ${isOnline ? 'text-emerald-400' : 'text-slate-500'}">${escapeHTML(u.role)}</div>
             </div>
           </div>
-          <span class="text-[10px] font-bold text-amber-300/90 shrink-0">🪙 ${formatNumber(u.coins)}</span>
+          <span class="text-[10px] font-bold text-amber-300 shrink-0">🪙 ${formatNumber(u.coins || 0)}</span>
         </div>`;
 
-      document.getElementById('online-members-list').innerHTML = onlineUsers.map(u => renderItem(u, true)).join('');
-      document.getElementById('offline-members-list').innerHTML = offlineUsers.map(u => renderItem(u, false)).join('');
+      const onList = document.getElementById('online-members-list');
+      const offList = document.getElementById('offline-members-list');
+      if (onList) onList.innerHTML = onlineUsers.map(u => renderMemberRow(u, true)).join('');
+      if (offList) offList.innerHTML = offlineUsers.map(u => renderMemberRow(u, false)).join('');
     }
 
-    // =========================================================================
-    // MINI GAMES (EARN COINS MULTIPLIED BY EQUIPPED PET)
-    // =========================================================================
-    let orbScore = 0;
-    let orbTimer = null;
-    let highLowCurrent = 5;
-    let highLowStreak = 0;
-
-    function awardGameCoins(baseCoins, label) {
+    function awardGameCoins(baseCoins, sourceLabel) {
       const me = getCurrentUser();
       if (!me) return;
-      const mult = getPetById(me.equippedPet).mult;
-      const earned = Math.floor(baseCoins * mult);
+      const pet = getPetById(me.equippedPet);
+      const earned = Math.max(1, Math.floor(baseCoins * (pet.mult || 1)));
       me.coins = (me.coins || 0) + earned;
       saveJSON(KEY_USERS, usersDB);
       refreshAllUI();
-      showToast(`${label}: +${formatNumber(earned)} Coins (${formatMultiplier(mult)} boost)!`, 'success');
+      showToast(`+${formatNumber(earned)} Coins from ${sourceLabel} (${formatMultiplier(pet.mult)} pet)!`, 'success');
     }
 
+    let orbTimer = null;
+    let orbSpawnTimer = null;
+    let orbScore = 0;
+
     function startOrbGame() {
-      const arena = document.getElementById('orb-arena');
-      const btn = document.getElementById('orb-start-btn');
-      if (!arena) return;
+      clearInterval(orbTimer);
+      clearInterval(orbSpawnTimer);
       orbScore = 0;
-      document.getElementById('orb-score').textContent = '0';
-      btn.disabled = true;
-      btn.textContent = 'Playing (10s)...';
+      const scoreEl = document.getElementById('orb-score');
+      const arena = document.getElementById('orb-arena');
+      if (scoreEl) scoreEl.textContent = '0';
+      if (!arena) return;
+      arena.innerHTML = '';
 
       const spawnOrb = () => {
         arena.innerHTML = '';
         const orb = document.createElement('button');
         orb.type = 'button';
-        orb.className = 'w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 to-indigo-500 shadow-lg shadow-indigo-500/50 border-2 border-white flex items-center justify-center text-sm font-bold animate-bounce absolute transition-all';
-        orb.textContent = '✨';
-        orb.style.left = Math.floor(Math.random() * 75 + 5) + '%';
-        orb.style.top = Math.floor(Math.random() * 65 + 10) + '%';
+        orb.textContent = '🔮';
+        orb.style.position = 'absolute';
+        orb.style.left = Math.floor(Math.random() * 78 + 5) + '%';
+        orb.style.top = Math.floor(Math.random() * 68 + 8) + '%';
+        orb.className = 'text-2xl p-1.5 rounded-full bg-indigo-500/30 border border-indigo-400 shadow-lg';
         orb.onclick = () => {
           orbScore++;
-          document.getElementById('orb-score').textContent = orbScore;
+          if (scoreEl) scoreEl.textContent = String(orbScore);
           spawnOrb();
         };
         arena.appendChild(orb);
       };
 
       spawnOrb();
-      clearTimeout(orbTimer);
-      orbTimer = setTimeout(() => {
-        arena.innerHTML = '<div class="h-full flex items-center justify-center text-xs text-slate-400">Round Complete!</div>';
-        btn.disabled = false;
-        btn.textContent = 'Start 10s Round';
-        if (orbScore > 0) {
-          awardGameCoins(orbScore * 25, `Shadow Orbs (${orbScore} caught)`);
+      orbSpawnTimer = setInterval(spawnOrb, 1100);
+      let left = 10;
+      orbTimer = setInterval(() => {
+        left--;
+        if (left <= 0) {
+          clearInterval(orbTimer);
+          clearInterval(orbSpawnTimer);
+          arena.innerHTML = `Round over! Caught ${orbScore} orbs.`;
+          if (orbScore > 0) awardGameCoins(orbScore * 25, 'Shadow Orb Catcher');
         }
-      }, 10000);
+      }, 1000);
     }
 
     function crackVaultCode() {
       const input = document.getElementById('vault-guess-input');
       const hint = document.getElementById('vault-hint');
-      const guess = Number(input.value);
+      const guess = Number(input && input.value);
       if (!guess || guess < 1 || guess > 5) {
-        hint.textContent = 'Enter a number between 1 and 5.';
+        showToast('Enter a number between 1 and 5!', 'error');
         return;
       }
       const secret = Math.floor(Math.random() * 5) + 1;
       if (guess === secret) {
-        hint.textContent = `🔓 Unlocked! Code was ${secret}.`;
-        hint.className = 'text-[11px] font-bold text-emerald-400 mt-2';
-        awardGameCoins(150, 'Neon Vault Cracked');
+        if (hint) hint.textContent = `🔓 Unlocked! Code was ${secret}!`;
+        awardGameCoins(250, 'Neon Vault Cracker');
       } else {
-        hint.textContent = `❌ Locked! Code was ${secret}. Try again!`;
-        hint.className = 'text-[11px] font-semibold text-rose-400 mt-2';
+        if (hint) hint.textContent = `❌ Locked! Vault code was ${secret}. Try again!`;
+        showToast(`Wrong code! It was ${secret}.`, 'info');
       }
-      input.value = '';
     }
 
+    let currentHighLow = 5;
     function playHighLow(choice) {
       const next = Math.floor(Math.random() * 10) + 1;
+      const numEl = document.getElementById('highlow-number');
       const statusEl = document.getElementById('highlow-status');
-      const won = (choice === 'higher' && next >= highLowCurrent) || (choice === 'lower' && next <= highLowCurrent);
-      highLowCurrent = next;
-      document.getElementById('highlow-number').textContent = highLowCurrent;
+      const won = (choice === 'higher' && next > currentHighLow) || (choice === 'lower' && next < currentHighLow);
+      currentHighLow = next;
+      if (numEl) numEl.textContent = String(next);
       if (won) {
-        highLowStreak++;
-        statusEl.textContent = `✅ Correct! Streak: ${highLowStreak}`;
-        statusEl.className = 'text-[11px] font-bold text-emerald-400 mt-2';
-        awardGameCoins(50 * highLowStreak, `High-Low Streak x${highLowStreak}`);
+        if (statusEl) statusEl.textContent = `✅ Correct! Number is ${next}.`;
+        awardGameCoins(90, 'Moonlight High-Low');
       } else {
-        highLowStreak = 0;
-        statusEl.textContent = `💥 Missed! Number became ${next}. Streak reset.`;
-        statusEl.className = 'text-[11px] font-semibold text-rose-400 mt-2';
+        if (statusEl) statusEl.textContent = `❌ Missed! Number landed on ${next}.`;
       }
     }
 
@@ -1459,6 +1551,14 @@
       if (isSpinning) return;
       const me = getCurrentUser();
       if (!me) return;
+      const SPIN_COST = 10000;
+      if ((me.coins || 0) < SPIN_COST) {
+        showToast(`You need ${formatNumber(SPIN_COST)} Coins to spin the Lucky Wheel!`, 'error');
+        return;
+      }
+      me.coins -= SPIN_COST;
+      saveJSON(KEY_USERS, usersDB);
+      refreshAllUI();
       isSpinning = true;
 
       const totalWeight = WHEEL_SEGMENTS.reduce((sum, s) => sum + s.weight, 0);
@@ -1557,7 +1657,10 @@
         'foster a', 'ensure that everyone', 'committed to', 'furthermore', 'moreover',
         'in conclusion', 'additionally', 'crucial', 'paramount', 'delve', 'testament',
         'vibrant community', 'constructive', 'de-escalate', 'impartial', 'objective',
-        'team player', 'track record', 'willingness to learn', 'take my responsibilities seriously'
+        'team player', 'track record', 'willingness to learn', 'take my responsibilities seriously',
+        'uphold the', 'toxic behavior', 'fairly and consistently', 'valuable asset',
+        'effective communication', 'supportive environment', 'resolve disputes', 'promote positivity',
+        'adhere to', 'collaborate', 'exemplify', 'strive to', 'at all times', 'regardless of'
       ];
 
       let phraseHits = 0;
@@ -1565,44 +1668,65 @@
         if (lower.includes(p)) phraseHits++;
       });
       if (phraseHits > 0) {
-        aiPoints += Math.min(48, phraseHits * 16);
-        reasons.push(`Detected ${phraseHits} formal LLM moderation/application phrase${phraseHits > 1 ? 's' : ''}`);
+        aiPoints += Math.min(55, phraseHits * 18);
+        reasons.push(`Detected ${phraseHits} formal LLM moderation/application buzzword${phraseHits > 1 ? 's' : ''}`);
       }
 
-      const formalStarters = /^(i believe|i would|as an|if selected|if given|my goal is|in addition|furthermore|overall|i am confident|i strive)/i;
+      const formalStarters = /^(i believe|i would|as an|if selected|if given|my goal is|in addition|furthermore|overall|i am confident|i strive|firstly|secondly|lastly|to summarize|being a)/i;
       const starterHits = sentences.filter(s => formalStarters.test(s)).length;
       if (starterHits > 0) {
-        aiPoints += Math.min(25, starterHits * 14);
-        reasons.push('Structured AI sentence openings');
+        aiPoints += Math.min(28, starterHits * 15);
+        reasons.push('Structured AI template sentence openings');
+      }
+
+      // Check burstiness (uniform sentence lengths are a classic LLM signature)
+      if (sentences.length >= 2) {
+        const lengths = sentences.map(s => s.split(/\s+/).filter(Boolean).length);
+        const avg = lengths.reduce((a, b) => a + b, 0) / lengths.length;
+        const variance = lengths.reduce((a, b) => a + Math.pow(b - avg, 2), 0) / lengths.length;
+        if (variance < 6 && avg >= 9) {
+          aiPoints += 16;
+          reasons.push('Low sentence-length variance (robotic uniform pacing)');
+        }
+      }
+
+      // Check Type-Token Ratio (polished formal vocabulary density)
+      if (words.length >= 12) {
+        const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-z0-9]/g, '')));
+        const ttr = uniqueWords.size / words.length;
+        if (ttr > 0.82) {
+          aiPoints += 12;
+          reasons.push('High lexical symmetry & non-repetitive formal vocabulary');
+        }
       }
 
       const uncontracted = (lower.match(/\b(i am|i would|i will|i have|do not|cannot|will not|it is|that is|they are|we are)\b/g) || []).length;
       const contractions = (lower.match(/\b(i'm|i'd|i'll|i've|don't|can't|won't|it's|that's|they're|we're|im|dont|cant|wont)\b/g) || []).length;
       if (uncontracted >= 2 && contractions === 0) {
-        aiPoints += 18;
+        aiPoints += 20;
         reasons.push('Zero contractions (formal uncontracted syntax)');
       }
 
       const hasCapitalStart = /^[A-Z]/.test(clean);
       const hasEndPunct = /[.!?]$/.test(clean);
       const hasCommas = (clean.match(/,/g) || []).length >= 1;
-      const slangHits = (lower.match(/\b(bro|bruh|fr|ngl|lowkey|idk|tbh|lol|lmao|pls|plz|u|ur|r|cuz|bc|wanna|gonna|ts|ahh)\b/g) || []).length;
+      const slangHits = (lower.match(/\b(bro|bruh|fr|ngl|lowkey|idk|tbh|lol|lmao|pls|plz|u|ur|r|cuz|bc|wanna|gonna|ts|ahh|yo|sup|homie)\b/g) || []).length;
 
-      if (hasCapitalStart && hasEndPunct && hasCommas && slangHits === 0 && words.length >= 12) {
-        aiPoints += 18;
+      if (hasCapitalStart && hasEndPunct && hasCommas && slangHits === 0 && words.length >= 10) {
+        aiPoints += 20;
         reasons.push('Textbook capitalization & comma grammar with zero casual slang');
       }
       if (slangHits > 0) {
-        aiPoints -= Math.min(35, slangHits * 14);
+        aiPoints -= Math.min(40, slangHits * 15);
       }
 
-      const aiScore = Math.max(4, Math.min(99, Math.round(aiPoints + (words.length >= 15 && slangHits === 0 ? 12 : 0))));
+      const aiScore = Math.max(3, Math.min(99, Math.round(aiPoints + (words.length >= 14 && slangHits === 0 ? 14 : 0))));
       let verdict = 'Likely Human-Written';
       let badgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
-      if (aiScore >= 65) {
+      if (aiScore >= 60) {
         verdict = 'AI-Generated Detected';
         badgeClass = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
-      } else if (aiScore >= 40) {
+      } else if (aiScore >= 35) {
         verdict = 'Mixed / Possibly AI-Assisted';
         badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
       }
@@ -1978,8 +2102,15 @@
     // =========================================================================
     function openOwnerModal() {
       if (!isOwnerUser(getCurrentUser())) return;
-      populateTargetSelect('owner-target-select', false);
+      const searchBox = document.getElementById('owner-target-search');
+      if (searchBox) searchBox.value = '';
+      populateTargetSelect('owner-target-select', false, '');
       document.getElementById('owner-modal').classList.remove('hidden');
+    }
+
+    function filterOwnerTargets() {
+      const q = (document.getElementById('owner-target-search')?.value || '').trim().toLowerCase();
+      populateTargetSelect('owner-target-select', false, q);
     }
 
     function closeOwnerModal() {
@@ -1988,7 +2119,7 @@
 
     function openStaffModal() {
       if (!isStaffUser(getCurrentUser())) return;
-      populateTargetSelect('staff-target-select', true);
+      populateTargetSelect('staff-target-select', true, '');
       document.getElementById('staff-modal').classList.remove('hidden');
     }
 
@@ -1996,18 +2127,51 @@
       document.getElementById('staff-modal').classList.add('hidden');
     }
 
-    function populateTargetSelect(selectId, excludeOwner) {
+    function populateTargetSelect(selectId, excludeOwner, filterQuery = '') {
       const sel = document.getElementById(selectId);
       if (!sel) return;
-      const list = Object.values(usersDB).filter(u => !excludeOwner || !isOwnerUser(u));
-      sel.innerHTML = list.map(u => `<option value="${u.username.toLowerCase()}">${escapeHTML(u.username)} (${escapeHTML(u.role)})</option>`).join('');
+      const list = Object.values(usersDB).filter(u => {
+        if (excludeOwner && isOwnerUser(u)) return false;
+        if (filterQuery && !u.username.toLowerCase().includes(filterQuery)) return false;
+        return true;
+      });
+      sel.innerHTML = list.length
+        ? list.map(u => `<option value="${u.username.toLowerCase()}">${escapeHTML(u.username)} (${escapeHTML(u.role)})</option>`).join('')
+        : `<option value="">No matching player found</option>`;
     }
 
     function executeOwnerAction(action) {
       if (!isOwnerUser(getCurrentUser())) return;
       const targetKey = document.getElementById('owner-target-select').value;
       const target = usersDB[targetKey];
-      if (!target) return;
+
+      if (action === 'clear_chat') {
+        chatMessages = [];
+        saveJSON(KEY_CHAT, chatMessages);
+        showToast('Cleared #general-chat!', 'info');
+        refreshAllUI();
+        return;
+      } else if (action === 'announce') {
+        const msg = (document.getElementById('owner-announce-input').value || '').trim();
+        localStorage.setItem('nighthub_global_banner', msg);
+        showToast(msg ? 'Posted global announcement banner!' : 'Cleared announcement banner.', 'success');
+        refreshAllUI();
+        return;
+      } else if (action === 'give_all_coins') {
+        const amt = Number(document.getElementById('owner-coins-input').value) || 0;
+        Object.values(usersDB).forEach(u => {
+          u.coins = (u.coins || 0) + amt;
+        });
+        saveJSON(KEY_USERS, usersDB);
+        showToast(`🌧️ Rained ${formatNumber(amt)} coins to EVERY member!`, 'success');
+        refreshAllUI();
+        return;
+      }
+
+      if (!target) {
+        showToast('Select a valid member first!', 'error');
+        return;
+      }
 
       if (action === 'give_coins') {
         const amt = Number(document.getElementById('owner-coins-input').value) || 0;
@@ -2021,6 +2185,22 @@
         if (!target.pets.includes('nighthub_overlord')) target.pets.push('nighthub_overlord');
         target.equippedPet = 'nighthub_overlord';
         showToast(`Granted 100Bx NightHub Overlord to ${target.username}!`, 'success');
+      } else if (action === 'unlock_all_pets') {
+        target.pets = PET_CATALOG.map(p => p.id);
+        target.equippedPet = 'nighthub_overlord';
+        showToast(`Unlocked all 17 pets for ${target.username}!`, 'success');
+      } else if (action === 'add_playtime') {
+        target.timePlayedSec = (target.timePlayedSec || 0) + 3600;
+        showToast(`Added +1 Hour playtime to ${target.username}!`, 'success');
+      } else if (action === 'reset_coins') {
+        target.coins = 0;
+        showToast(`Reset ${target.username}'s coins to 0.`, 'info');
+      } else if (action === 'kick_offline') {
+        if (!isOwnerUser(target)) {
+          target.online = false;
+          target.lastSeen = 0;
+          showToast(`Kicked ${target.username} offline.`, 'info');
+        }
       } else if (action === 'ban' && !isOwnerUser(target)) {
         target.banned = true;
         target.online = false;
@@ -2119,6 +2299,16 @@
     window.crackVaultCode = crackVaultCode;
     window.playHighLow = playHighLow;
     window.startSlopeGame = startSlopeGame;
+    window.startSnakeGame = startSnakeGame;
+    window.setSnakeDir = setSnakeDir;
+    window.startFlappyGame = startFlappyGame;
+    window.flapCyberJet = flapCyberJet;
+    window.handleReflexClick = handleReflexClick;
+    window.startBreakerGame = startBreakerGame;
+    window.moveBreakerPaddle = moveBreakerPaddle;
+    window.nudgeBreakerPaddle = nudgeBreakerPaddle;
+    window.startMemoryGame = startMemoryGame;
+    window.pressMemoryTile = pressMemoryTile;
     window.hatchEgg = hatchEgg;
     window.equipPet = equipPet;
     window.submitSharedLink = submitSharedLink;
@@ -2134,6 +2324,7 @@
     window.handleAvatarUpload = handleAvatarUpload;
     window.applyTabCloak = applyTabCloak;
     window.openOwnerModal = openOwnerModal;
+    window.filterOwnerTargets = filterOwnerTargets;
     window.closeOwnerModal = closeOwnerModal;
     window.openStaffModal = openStaffModal;
     window.closeStaffModal = closeStaffModal;
@@ -2143,6 +2334,7 @@
     // =========================================================================
     // 3D NEON SLOPE ENGINE (THREE.JS + NIGHTHUB COIN & PET MULTIPLIER SYNC)
     // =========================================================================
+    const TRACK_HALF_WIDTH = 6.2;
     let slopeScene = null;
     let slopeCamera = null;
     let slopeRenderer = null;
@@ -2153,9 +2345,8 @@
     let slopeBest = Number(localStorage.getItem('nighthub_slope_best') || 0);
     let slopeSpeed = 0.65;
     let slopeBallVelX = 0;
-    let slopeBallVelY = 0;
     let slopePlatforms = [];
-    let slopeObstacles = [];
+    let slopeSpikes = [];
     let slopeNextZ = 0;
     const slopeKeys = { left: false, right: false };
     window.slopeKeys = slopeKeys;
@@ -2176,46 +2367,63 @@
 
       const container = document.getElementById('slope-container');
       const canvas = document.getElementById('slope-canvas');
-      if (!container || !canvas || typeof THREE === 'undefined') return;
+      if (!container || !canvas) return;
+      if (typeof THREE === 'undefined') {
+        showToast('Three.js 3D engine is still loading...', 'error');
+        return;
+      }
+
+      const width = Math.max(container.clientWidth || 640, 320);
+      const height = Math.max(container.clientHeight || 420, 320);
 
       if (!slopeRenderer) {
-        slopeScene = new THREE.Scene();
-        slopeScene.background = new THREE.Color(0x05050b);
-        slopeScene.fog = new THREE.FogExp2(0x05050b, 0.014);
+        try {
+          slopeScene = new THREE.Scene();
+          slopeScene.background = new THREE.Color(0x05050b);
+          slopeScene.fog = new THREE.FogExp2(0x05050b, 0.011);
 
-        slopeCamera = new THREE.PerspectiveCamera(65, container.clientWidth / container.clientHeight, 0.1, 200);
-        slopeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-        slopeRenderer.setSize(container.clientWidth, container.clientHeight);
-        slopeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          slopeCamera = new THREE.PerspectiveCamera(65, width / height, 0.1, 260);
+          slopeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+          slopeRenderer.setSize(width, height, false);
+          slopeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
-        slopeScene.add(ambientLight);
+          const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+          slopeScene.add(ambientLight);
 
-        const dirLight = new THREE.DirectionalLight(0x34d399, 1.1);
-        dirLight.position.set(10, 25, 15);
-        slopeScene.add(dirLight);
+          const dirLight = new THREE.DirectionalLight(0x34d399, 1.25);
+          dirLight.position.set(12, 30, 18);
+          slopeScene.add(dirLight);
 
-        const ballGeo = new THREE.SphereGeometry(0.75, 24, 24);
-        const ballMat = new THREE.MeshStandardMaterial({
-          color: 0x10b981,
-          emissive: 0x059669,
-          emissiveIntensity: 0.7,
-          roughness: 0.2,
-          metalness: 0.4
-        });
-        slopeBall = new THREE.Mesh(ballGeo, ballMat);
-        slopeScene.add(slopeBall);
+          const ballGeo = new THREE.SphereGeometry(0.75, 24, 24);
+          const ballMat = new THREE.MeshStandardMaterial({
+            color: 0x10b981,
+            emissive: 0x059669,
+            emissiveIntensity: 0.75,
+            roughness: 0.2,
+            metalness: 0.4
+          });
+          slopeBall = new THREE.Mesh(ballGeo, ballMat);
+          slopeScene.add(slopeBall);
 
-        window.addEventListener('resize', () => {
-          if (!container || !slopeRenderer || !slopeCamera) return;
-          const w = container.clientWidth;
-          const h = container.clientHeight;
-          if (w > 0 && h > 0) {
-            slopeCamera.aspect = w / h;
-            slopeCamera.updateProjectionMatrix();
-            slopeRenderer.setSize(w, h);
-          }
-        });
+          window.addEventListener('resize', () => {
+            if (!container || !slopeRenderer || !slopeCamera) return;
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            if (w > 0 && h > 0) {
+              slopeCamera.aspect = w / h;
+              slopeCamera.updateProjectionMatrix();
+              slopeRenderer.setSize(w, h, false);
+            }
+          });
+        } catch (err) {
+          console.error('Slope WebGL init error:', err);
+          showToast('WebGL 3D error on this device.', 'error');
+          return;
+        }
+      } else {
+        slopeCamera.aspect = width / height;
+        slopeCamera.updateProjectionMatrix();
+        slopeRenderer.setSize(width, height, false);
       }
 
       if (!slopeRunning) {
@@ -2225,45 +2433,69 @@
     }
 
     function spawnSlopeSegment(zPos, safeStart = false) {
-      const width = safeStart ? 12 : Math.max(7.5, 11 - slopeScore * 0.02);
-      const length = 16;
-      const offsetX = safeStart ? 0 : (Math.random() - 0.5) * 5;
-      const yPos = zPos * 0.28;
+      const width = TRACK_HALF_WIDTH * 2;
+      const length = 18;
+      // Overlap slightly by +0.5 so there is zero gap between slope tiles
+      const segLen = length + 0.5;
+      const yPos = zPos * 0.25;
 
-      const platGeo = new THREE.BoxGeometry(width, 0.6, length);
+      const platGeo = new THREE.BoxGeometry(width, 0.8, segLen);
       const platMat = new THREE.MeshStandardMaterial({
         color: 0x0f172a,
         emissive: 0x064e3b,
-        emissiveIntensity: 0.45,
-        roughness: 0.4
+        emissiveIntensity: 0.55,
+        roughness: 0.35
       });
       const platMesh = new THREE.Mesh(platGeo, platMat);
-      platMesh.position.set(offsetX, yPos, zPos);
+      platMesh.position.set(0, yPos, zPos);
+      // Tilt each segment to match the exact 0.25 slope angle
+      platMesh.rotation.x = Math.atan(0.25);
 
       const edges = new THREE.EdgesGeometry(platGeo);
       const lineMat = new THREE.LineBasicMaterial({ color: 0x10b981 });
       const wireframe = new THREE.LineSegments(edges, lineMat);
       platMesh.add(wireframe);
 
-      slopeScene.add(platMesh);
-      slopePlatforms.push({ mesh: platMesh, x: offsetX, y: yPos, z: zPos, width, length });
+      // Glowing side guard rails so the ball never falls off
+      const railGeo = new THREE.BoxGeometry(0.35, 1.1, segLen);
+      const railMat = new THREE.MeshStandardMaterial({
+        color: 0x10b981,
+        emissive: 0x10b981,
+        emissiveIntensity: 0.85
+      });
+      const leftRail = new THREE.Mesh(railGeo, railMat);
+      leftRail.position.set(-TRACK_HALF_WIDTH - 0.15, 0.65, 0);
+      platMesh.add(leftRail);
 
+      const rightRail = new THREE.Mesh(railGeo, railMat);
+      rightRail.position.set(TRACK_HALF_WIDTH + 0.15, 0.65, 0);
+      platMesh.add(rightRail);
+
+      slopeScene.add(platMesh);
+      slopePlatforms.push({ mesh: platMesh, z: zPos, width, length });
+
+      // Spawn ONLY 3D red spikes to dodge (with guaranteed safe lane)
       if (!safeStart) {
-        const obsCount = Math.random() > 0.45 ? 2 : 1;
-        for (let i = 0; i < obsCount; i++) {
-          const obsGeo = new THREE.BoxGeometry(1.5, 1.5, 1.5);
-          const obsMat = new THREE.MeshStandardMaterial({
+        const spikeCount = Math.min(3, 1 + Math.floor(slopeScore / 140));
+        const safeLaneX = (Math.random() - 0.5) * (width - 3.6);
+        for (let i = 0; i < spikeCount; i++) {
+          let sx = (Math.random() - 0.5) * (width - 2.4);
+          if (Math.abs(sx - safeLaneX) < 2.2) {
+            sx = sx < 0 ? Math.min(TRACK_HALF_WIDTH - 1.2, sx + 2.8) : Math.max(-TRACK_HALF_WIDTH + 1.2, sx - 2.8);
+          }
+          const spikeGeo = new THREE.ConeGeometry(0.85, 2.2, 6);
+          const spikeMat = new THREE.MeshStandardMaterial({
             color: 0xf43f5e,
             emissive: 0xe11d48,
-            emissiveIntensity: 0.85
+            emissiveIntensity: 0.95,
+            roughness: 0.2
           });
-          const obsMesh = new THREE.Mesh(obsGeo, obsMat);
-          const ox = offsetX + (Math.random() - 0.5) * (width - 2.2);
-          const oz = zPos + (Math.random() - 0.5) * (length - 4);
-          const oy = oz * 0.28 + 1.05;
-          obsMesh.position.set(ox, oy, oz);
-          slopeScene.add(obsMesh);
-          slopeObstacles.push({ mesh: obsMesh, x: ox, y: oy, z: oz });
+          const spikeMesh = new THREE.Mesh(spikeGeo, spikeMat);
+          const sz = zPos + (Math.random() - 0.5) * (length - 5);
+          const sy = sz * 0.25 + 1.45;
+          spikeMesh.position.set(sx, sy, sz);
+          slopeScene.add(spikeMesh);
+          slopeSpikes.push({ mesh: spikeMesh, x: sx, y: sy, z: sz });
         }
       }
     }
@@ -2271,18 +2503,17 @@
     function resetSlopeWorld() {
       if (!slopeScene) return;
       slopePlatforms.forEach(p => slopeScene.remove(p.mesh));
-      slopeObstacles.forEach(o => slopeScene.remove(o.mesh));
+      slopeSpikes.forEach(s => slopeScene.remove(s.mesh));
       slopePlatforms = [];
-      slopeObstacles = [];
+      slopeSpikes = [];
       slopeScore = 0;
-      slopeSpeed = 0.68;
+      slopeSpeed = 0.62;
       slopeBallVelX = 0;
-      slopeBallVelY = 0;
       slopeNextZ = 0;
 
-      for (let i = 0; i < 14; i++) {
-        spawnSlopeSegment(slopeNextZ, i < 3);
-        slopeNextZ -= 16;
+      for (let i = 0; i < 16; i++) {
+        spawnSlopeSegment(slopeNextZ, i < 4);
+        slopeNextZ -= 18;
       }
 
       if (slopeBall) {
@@ -2290,21 +2521,21 @@
         slopeBall.rotation.set(0, 0, 0);
       }
       if (slopeCamera) {
-        slopeCamera.position.set(0, 5.5, 9.5);
-        slopeCamera.lookAt(0, 0.5, -10);
+        slopeCamera.position.set(0, 5.2, 9.5);
+        slopeCamera.lookAt(0, 0.4, -12);
       }
       const liveEl = document.getElementById('slope-live-score');
       if (liveEl) liveEl.textContent = '0';
     }
 
     function startSlopeGame() {
+      document.getElementById('slope-overlay').classList.add('hidden');
       initSlopeScene();
-      if (!slopeScene) {
-        showToast('3D graphics loading, try again in a second!', 'error');
+      if (!slopeScene || !slopeRenderer) {
+        document.getElementById('slope-overlay').classList.remove('hidden');
         return;
       }
       resetSlopeWorld();
-      document.getElementById('slope-overlay').classList.add('hidden');
       slopeRunning = true;
       cancelAnimationFrame(slopeAnimId);
       runSlopeLoop();
@@ -2343,75 +2574,52 @@
       slopeAnimId = requestAnimationFrame(runSlopeLoop);
 
       // Forward speed increases smoothly over time
-      slopeSpeed = Math.min(1.65, slopeSpeed + 0.00035);
+      slopeSpeed = Math.min(1.55, slopeSpeed + 0.0003);
       slopeBall.position.z -= slopeSpeed;
       slopeBall.rotation.x -= slopeSpeed * 0.8;
 
-      // Left / Right steering physics
+      // Left / Right steering physics bounded cleanly inside the guard rails
       const steerAccel = 0.032;
       if (slopeKeys.left) slopeBallVelX -= steerAccel;
       if (slopeKeys.right) slopeBallVelX += steerAccel;
       slopeBallVelX *= 0.88;
       slopeBall.position.x += slopeBallVelX;
+      const maxBallX = TRACK_HALF_WIDTH - 0.85;
+      if (slopeBall.position.x < -maxBallX) {
+        slopeBall.position.x = -maxBallX;
+        slopeBallVelX = 0;
+      } else if (slopeBall.position.x > maxBallX) {
+        slopeBall.position.x = maxBallX;
+        slopeBallVelX = 0;
+      }
       slopeBall.rotation.z -= slopeBallVelX * 0.6;
 
-      // Check platform support & gravity
+      // Keep ball locked smoothly onto the continuous downhill ramp
       const bz = slopeBall.position.z;
       const bx = slopeBall.position.x;
-      let onPlatform = false;
+      slopeBall.position.y = bz * 0.25 + 1.1;
 
-      for (let i = 0; i < slopePlatforms.length; i++) {
-        const p = slopePlatforms[i];
-        const halfW = p.width / 2 + 0.45;
-        const halfL = p.length / 2 + 0.5;
-        if (Math.abs(bx - p.x) <= halfW && Math.abs(bz - p.z) <= halfL) {
-          const surfaceY = bz * 0.28 + 1.05;
-          if (slopeBall.position.y >= surfaceY - 1.2) {
-            slopeBall.position.y = surfaceY;
-            slopeBallVelY = 0;
-            onPlatform = true;
-            break;
-          }
-        }
-      }
-
-      if (!onPlatform) {
-        slopeBallVelY -= 0.035;
-        slopeBall.position.y += slopeBallVelY;
-      }
-
-      // Check if fallen off slope
-      const expectedY = bz * 0.28;
-      if (slopeBall.position.y < expectedY - 6) {
-        endSlopeGame();
-        return;
-      }
-
-      // Check red obstacle collisions
-      for (let i = 0; i < slopeObstacles.length; i++) {
-        const o = slopeObstacles[i];
-        if (
-          Math.abs(bx - o.x) < 1.25 &&
-          Math.abs(bz - o.z) < 1.25 &&
-          Math.abs(slopeBall.position.y - o.y) < 1.25
-        ) {
+      // Check red 3D spike collisions
+      for (let i = 0; i < slopeSpikes.length; i++) {
+        const s = slopeSpikes[i];
+        if (Math.abs(bx - s.x) < 1.15 && Math.abs(bz - s.z) < 1.15) {
           endSlopeGame();
           return;
         }
       }
 
       // Spawn new segments ahead & clean old ones behind
-      while (slopeNextZ > bz - 190) {
+      while (slopeNextZ > bz - 220) {
         spawnSlopeSegment(slopeNextZ, false);
-        slopeNextZ -= 16;
+        slopeNextZ -= 18;
       }
-      while (slopePlatforms.length && slopePlatforms[0].z > bz + 30) {
+      while (slopePlatforms.length && slopePlatforms[0].z > bz + 35) {
         const oldP = slopePlatforms.shift();
         slopeScene.remove(oldP.mesh);
       }
-      while (slopeObstacles.length && slopeObstacles[0].z > bz + 30) {
-        const oldO = slopeObstacles.shift();
-        slopeScene.remove(oldO.mesh);
+      while (slopeSpikes.length && slopeSpikes[0].z > bz + 35) {
+        const oldS = slopeSpikes.shift();
+        slopeScene.remove(oldS.mesh);
       }
 
       // Update live distance score
@@ -2421,15 +2629,380 @@
 
       // Smooth follow camera
       slopeCamera.position.x += (bx * 0.75 - slopeCamera.position.x) * 0.14;
-      slopeCamera.position.y = slopeBall.position.y + 4.4;
+      slopeCamera.position.y = slopeBall.position.y + 4.3;
       slopeCamera.position.z = bz + 9.2;
-      slopeCamera.lookAt(bx * 0.5, slopeBall.position.y - 1.2, bz - 14);
+      slopeCamera.lookAt(bx * 0.5, slopeBall.position.y - 1.1, bz - 15);
 
       slopeRenderer.render(slopeScene, slopeCamera);
     }
 
+    // =========================================================================
+    // MORE GAMES: NEON SNAKE, CYBER JET HOPPER & LIGHTNING REFLEX
+    // =========================================================================
+    let snakeBody = [{ x: 7, y: 7 }];
+    let snakeFood = { x: 10, y: 7 };
+    let snakeDir = { x: 1, y: 0 };
+    let snakeScore = 0;
+    let snakeInterval = null;
+
+    function setSnakeDir(dx, dy) {
+      if (snakeDir.x === -dx && snakeDir.y === -dy) return;
+      snakeDir = { x: dx, y: dy };
+    }
+
+    function drawSnakeBoard() {
+      const canvas = document.getElementById('snake-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cell = 20;
+      ctx.fillStyle = '#070711';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.arc(snakeFood.x * cell + cell / 2, snakeFood.y * cell + cell / 2, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      snakeBody.forEach((part, idx) => {
+        ctx.fillStyle = idx === 0 ? '#10b981' : '#34d399';
+        ctx.fillRect(part.x * cell + 2, part.y * cell + 2, cell - 4, cell - 4);
+      });
+    }
+
+    function startSnakeGame() {
+      clearInterval(snakeInterval);
+      snakeBody = [{ x: 7, y: 7 }, { x: 6, y: 7 }];
+      snakeDir = { x: 1, y: 0 };
+      snakeFood = { x: 11, y: 7 };
+      snakeScore = 0;
+      const scoreEl = document.getElementById('snake-score');
+      if (scoreEl) scoreEl.textContent = '0';
+      drawSnakeBoard();
+
+      snakeInterval = setInterval(() => {
+        const head = { x: snakeBody[0].x + snakeDir.x, y: snakeBody[0].y + snakeDir.y };
+        const hitWall = head.x < 0 || head.y < 0 || head.x >= 14 || head.y >= 14;
+        const hitSelf = snakeBody.some(s => s.x === head.x && s.y === head.y);
+        if (hitWall || hitSelf) {
+          clearInterval(snakeInterval);
+          if (snakeScore > 0) awardGameCoins(snakeScore * 35, `Neon Snake (${snakeScore} orbs)`);
+          return;
+        }
+        snakeBody.unshift(head);
+        if (head.x === snakeFood.x && head.y === snakeFood.y) {
+          snakeScore++;
+          if (scoreEl) scoreEl.textContent = snakeScore;
+          snakeFood = { x: Math.floor(Math.random() * 14), y: Math.floor(Math.random() * 14) };
+        } else {
+          snakeBody.pop();
+        }
+        drawSnakeBoard();
+      }, 135);
+    }
+
+    let flappyY = 90;
+    let flappyVel = 0;
+    let flappyPipes = [];
+    let flappyScore = 0;
+    let flappyRunning = false;
+    let flappyAnim = null;
+
+    function flapCyberJet() {
+      if (!flappyRunning) return;
+      flappyVel = -4.6;
+    }
+
+    function drawFlappyBoard() {
+      const canvas = document.getElementById('flappy-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#070711';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#6366f1';
+      flappyPipes.forEach(p => {
+        ctx.fillRect(p.x, 0, 28, p.gapY);
+        ctx.fillRect(p.x, p.gapY + 68, 28, canvas.height - (p.gapY + 68));
+      });
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(65, flappyY, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function startFlappyGame() {
+      cancelAnimationFrame(flappyAnim);
+      flappyY = 90;
+      flappyVel = -3.5;
+      flappyScore = 0;
+      flappyPipes = [{ x: 280, gapY: 50, scored: false }];
+      flappyRunning = true;
+      const scoreEl = document.getElementById('flappy-score');
+      if (scoreEl) scoreEl.textContent = '0';
+
+      const loop = () => {
+        if (!flappyRunning) return;
+        flappyAnim = requestAnimationFrame(loop);
+        flappyVel += 0.24;
+        flappyY += flappyVel;
+
+        if (flappyPipes[flappyPipes.length - 1].x < 155) {
+          flappyPipes.push({ x: 330, gapY: Math.floor(Math.random() * 75) + 22, scored: false });
+        }
+
+        for (let i = 0; i < flappyPipes.length; i++) {
+          const p = flappyPipes[i];
+          p.x -= 2.4;
+          if (!p.scored && p.x + 28 < 65) {
+            p.scored = true;
+            flappyScore++;
+            if (scoreEl) scoreEl.textContent = flappyScore;
+          }
+          const inX = 65 + 9 > p.x && 65 - 9 < p.x + 28;
+          const hitPipe = inX && (flappyY - 9 < p.gapY || flappyY + 9 > p.gapY + 68);
+          if (hitPipe) {
+            flappyRunning = false;
+            if (flappyScore > 0) awardGameCoins(flappyScore * 60, `Cyber Jet (${flappyScore} gates)`);
+            return;
+          }
+        }
+        flappyPipes = flappyPipes.filter(p => p.x > -35);
+
+        if (flappyY < 8 || flappyY > 182) {
+          flappyRunning = false;
+          if (flappyScore > 0) awardGameCoins(flappyScore * 60, `Cyber Jet (${flappyScore} gates)`);
+          return;
+        }
+        drawFlappyBoard();
+      };
+      loop();
+    }
+
+    let reflexState = 'idle';
+    let reflexStartTime = 0;
+    let reflexTimer = null;
+    let reflexBestMs = Infinity;
+
+    function handleReflexClick() {
+      const box = document.getElementById('reflex-box');
+      if (!box) return;
+      if (reflexState === 'idle') {
+        reflexState = 'waiting';
+        box.className = 'w-full py-5 rounded-xl bg-rose-600 text-white text-xs font-extrabold transition';
+        box.textContent = 'WAIT FOR GREEN...';
+        reflexTimer = setTimeout(() => {
+          reflexState = 'ready';
+          reflexStartTime = performance.now();
+          box.className = 'w-full py-5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black transition';
+          box.textContent = 'CLICK NOW!!';
+        }, 1200 + Math.random() * 2000);
+      } else if (reflexState === 'waiting') {
+        clearTimeout(reflexTimer);
+        reflexState = 'idle';
+        box.className = 'w-full py-5 rounded-xl bg-slate-800 border border-white/10 text-xs font-extrabold text-rose-300 transition';
+        box.textContent = 'Too early! Click to retry.';
+      } else if (reflexState === 'ready') {
+        const ms = Math.max(1, Math.round(performance.now() - reflexStartTime));
+        reflexState = 'idle';
+        if (ms < reflexBestMs) {
+          reflexBestMs = ms;
+          const bestEl = document.getElementById('reflex-best');
+          if (bestEl) bestEl.textContent = `Fastest: ${ms} ms`;
+        }
+        box.className = 'w-full py-5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold transition';
+        box.textContent = `⚡ ${ms} ms! Click to play again`;
+        const bonus = Math.max(25, 450 - ms);
+        awardGameCoins(bonus, `Lightning Reflex (${ms}ms)`);
+      }
+    }
+
+    // =========================================================================
+    // GAME 4: NEON BRICK BREAKER
+    // =========================================================================
+    let breakerPaddleX = 125;
+    let breakerBall = { x: 160, y: 170, dx: 2.6, dy: -2.6, r: 6 };
+    let breakerBricks = [];
+    let breakerScore = 0;
+    let breakerRunning = false;
+    let breakerAnim = null;
+
+    function moveBreakerPaddle(e) {
+      const canvas = document.getElementById('breaker-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const relX = (e.clientX - rect.left) * scaleX;
+      breakerPaddleX = Math.max(0, Math.min(canvas.width - 70, relX - 35));
+      if (!breakerRunning) drawBreakerBoard();
+    }
+
+    function nudgeBreakerPaddle(delta) {
+      const canvas = document.getElementById('breaker-canvas');
+      const maxW = canvas ? canvas.width : 320;
+      breakerPaddleX = Math.max(0, Math.min(maxW - 70, breakerPaddleX + delta));
+      if (!breakerRunning) drawBreakerBoard();
+    }
+
+    function drawBreakerBoard() {
+      const canvas = document.getElementById('breaker-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#070711';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      breakerBricks.forEach(b => {
+        if (!b.alive) return;
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+      });
+
+      ctx.fillStyle = '#a855f7';
+      ctx.fillRect(breakerPaddleX, canvas.height - 16, 70, 9);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(breakerBall.x, breakerBall.y, breakerBall.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function startBreakerGame() {
+      cancelAnimationFrame(breakerAnim);
+      breakerScore = 0;
+      breakerPaddleX = 125;
+      breakerBall = { x: 160, y: 175, dx: 2.7, dy: -2.7, r: 6 };
+      breakerBricks = [];
+      const colors = ['#f43f5e', '#f59e0b', '#10b981', '#6366f1'];
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 6; c++) {
+          breakerBricks.push({
+            x: 10 + c * 51,
+            y: 16 + r * 20,
+            w: 45,
+            h: 13,
+            color: colors[r % colors.length],
+            alive: true
+          });
+        }
+      }
+      const scoreEl = document.getElementById('breaker-score');
+      if (scoreEl) scoreEl.textContent = '0';
+      breakerRunning = true;
+
+      const canvas = document.getElementById('breaker-canvas');
+      const loop = () => {
+        if (!breakerRunning || !canvas) return;
+        breakerAnim = requestAnimationFrame(loop);
+        breakerBall.x += breakerBall.dx;
+        breakerBall.y += breakerBall.dy;
+
+        if (breakerBall.x < breakerBall.r || breakerBall.x > canvas.width - breakerBall.r) breakerBall.dx *= -1;
+        if (breakerBall.y < breakerBall.r) breakerBall.dy *= -1;
+
+        if (
+          breakerBall.y + breakerBall.r >= canvas.height - 16 &&
+          breakerBall.x >= breakerPaddleX &&
+          breakerBall.x <= breakerPaddleX + 70
+        ) {
+          breakerBall.dy = -Math.abs(breakerBall.dy);
+        }
+
+        let remaining = 0;
+        breakerBricks.forEach(b => {
+          if (!b.alive) return;
+          remaining++;
+          if (
+            breakerBall.x > b.x &&
+            breakerBall.x < b.x + b.w &&
+            breakerBall.y - breakerBall.r < b.y + b.h &&
+            breakerBall.y + breakerBall.r > b.y
+          ) {
+            b.alive = false;
+            remaining--;
+            breakerBall.dy *= -1;
+            breakerScore++;
+            if (scoreEl) scoreEl.textContent = String(breakerScore);
+          }
+        });
+
+        drawBreakerBoard();
+
+        if (remaining === 0) {
+          breakerRunning = false;
+          awardGameCoins(breakerScore * 45 + 300, 'Neon Brick Breaker Clear!');
+          return;
+        }
+        if (breakerBall.y > canvas.height + 10) {
+          breakerRunning = false;
+          if (breakerScore > 0) awardGameCoins(breakerScore * 35, `Neon Brick Breaker (${breakerScore} bricks)`);
+        }
+      };
+      loop();
+    }
+
+    // =========================================================================
+    // GAME 5: CYBER MEMORY MATRIX
+    // =========================================================================
+    let memorySeq = [];
+    let memoryPlayerIdx = 0;
+    let memoryAccepting = false;
+    let memoryLevel = 1;
+
+    function flashMemoryTile(idx) {
+      const tile = document.querySelector(`.mem-tile[data-mem="${idx}"]`);
+      if (!tile) return;
+      tile.classList.remove('bg-slate-800/90');
+      tile.classList.add('bg-amber-400', 'scale-95');
+      setTimeout(() => {
+        tile.classList.remove('bg-amber-400', 'scale-95');
+        tile.classList.add('bg-slate-800/90');
+      }, 320);
+    }
+
+    function playMemorySequence() {
+      memoryAccepting = false;
+      memoryPlayerIdx = 0;
+      let i = 0;
+      const timer = setInterval(() => {
+        flashMemoryTile(memorySeq[i]);
+        i++;
+        if (i >= memorySeq.length) {
+          clearInterval(timer);
+          memoryAccepting = true;
+        }
+      }, 520);
+    }
+
+    function startMemoryGame() {
+      memoryLevel = 1;
+      memorySeq = [Math.floor(Math.random() * 9)];
+      const lvlEl = document.getElementById('memory-level');
+      if (lvlEl) lvlEl.textContent = '1';
+      playMemorySequence();
+    }
+
+    function pressMemoryTile(idx) {
+      if (!memoryAccepting) return;
+      flashMemoryTile(idx);
+      if (idx === memorySeq[memoryPlayerIdx]) {
+        memoryPlayerIdx++;
+        if (memoryPlayerIdx >= memorySeq.length) {
+          memoryAccepting = false;
+          awardGameCoins(memoryLevel * 80, `Cyber Memory Level ${memoryLevel}`);
+          memoryLevel++;
+          const lvlEl = document.getElementById('memory-level');
+          if (lvlEl) lvlEl.textContent = String(memoryLevel);
+          memorySeq.push(Math.floor(Math.random() * 9));
+          setTimeout(playMemorySequence, 650);
+        }
+      } else {
+        memoryAccepting = false;
+        showToast(`Wrong tile! Reached Memory Level ${memoryLevel}.`, 'error');
+      }
+    }
+
     // Boot Application immediately (works whether DOMContentLoaded already fired or not)
-    function bootNightHub() {
+    function initNightHubApp() {
       ensureOwnerAccount();
       const savedCloak = localStorage.getItem('nighthub_tab_cloak');
       if (savedCloak && TAB_CLOAKS[savedCloak]) {
@@ -2439,13 +3012,12 @@
       if (savedSession && usersDB[savedSession]) {
         loginUser(savedSession);
       }
-      drawWheel();
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', bootNightHub);
+      document.addEventListener('DOMContentLoaded', initNightHubApp);
     } else {
-      bootNightHub();
+      initNightHubApp();
     }
   </script>
 </body>
