@@ -6,6 +6,7 @@
   <title>NightHub — Dark Gaming & Community Network</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
@@ -234,6 +235,9 @@
             <button data-tab="games" onclick="switchTab('games')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 shrink-0">
               <span>🎮</span><span>Mini Games</span>
             </button>
+            <button data-tab="slope" onclick="switchTab('slope')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 shrink-0">
+              <span>🟢</span><span>3D Slope Arcade</span>
+            </button>
             <button data-tab="pets" onclick="switchTab('pets')" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 shrink-0">
               <span>🥚</span><span>Pet Shop &amp; Eggs</span>
             </button>
@@ -336,6 +340,57 @@
                 <button onclick="playHighLow('lower')" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">⬇️ Lower</button>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- TAB: 3D SLOPE ARCADE (CONNECTED TO NIGHTHUB COINS & MULTIPLIERS) -->
+        <section id="tab-slope" class="tab-panel hidden p-5 overflow-y-auto space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-lg font-extrabold text-white">🟢 Neon 3D Slope</h2>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">LIVE 3D WEBGL</span>
+              </div>
+              <p class="text-xs text-slate-400">Roll down the endless neon speedway! Avoid red blocks &amp; falling off. Distance converts directly into multiplied NightHub Coins.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-3.5 py-2 rounded-xl bg-[#131221] border border-emerald-500/30 text-xs font-bold text-emerald-300">
+                Best Score: <span id="slope-best-score" class="text-white">0</span>
+              </div>
+              <div class="px-3.5 py-2 rounded-xl bg-[#131221] border border-indigo-500/30 text-xs font-bold text-indigo-300">
+                Distance: <span id="slope-live-score" class="text-white">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[420px] rounded-2xl bg-[#05050b] border border-emerald-500/30 overflow-hidden shadow-2xl" id="slope-container">
+            <canvas id="slope-canvas" class="w-full h-full block"></canvas>
+
+            <!-- Start / Game Over Overlay -->
+            <div id="slope-overlay" class="absolute inset-0 bg-black/75 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 z-10">
+              <div class="text-4xl mb-2">🟢</div>
+              <h3 id="slope-overlay-title" class="text-xl font-black text-white tracking-tight">NEON 3D SLOPE</h3>
+              <p id="slope-overlay-sub" class="text-xs text-slate-300 max-w-sm mt-1.5">Use <span class="text-emerald-300 font-bold">A / D</span>, <span class="text-emerald-300 font-bold">Left / Right Arrows</span>, or the touch buttons below to steer down the endless neon slope.</p>
+              <button onclick="startSlopeGame()" class="mt-5 px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-sm font-black shadow-lg shadow-emerald-500/25 transition">
+                PLAY SLOPE
+              </button>
+            </div>
+          </div>
+
+          <!-- Touch & Mouse Controls for Mobile / Chromebooks -->
+          <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+            <button
+              onmousedown="slopeKeys.left = true" onmouseup="slopeKeys.left = false" onmouseleave="slopeKeys.left = false"
+              ontouchstart="slopeKeys.left = true" ontouchend="slopeKeys.left = false"
+              class="py-3.5 rounded-2xl bg-[#131221] hover:bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-sm font-extrabold select-none">
+              ⬅️ Steer Left (A)
+            </button>
+            <button
+              onmousedown="slopeKeys.right = true" onmouseup="slopeKeys.right = false" onmouseleave="slopeKeys.right = false"
+              ontouchstart="slopeKeys.right = true" ontouchend="slopeKeys.right = false"
+              class="py-3.5 rounded-2xl bg-[#131221] hover:bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-sm font-extrabold select-none">
+              Steer Right (D) ➡️
+            </button>
           </div>
         </section>
 
@@ -807,14 +862,15 @@
 
     function ensureOwnerAccount() {
       const key = OWNER_USERNAME.toLowerCase();
+      const allPetIds = PET_CATALOG.map(p => p.id);
       if (!usersDB[key]) {
         usersDB[key] = {
           username: OWNER_USERNAME,
           password: OWNER_PASS,
           role: 'Owner',
           coins: 0,
-          pets: ['starter_cat'],
-          equippedPet: 'starter_cat',
+          pets: allPetIds,
+          equippedPet: 'nighthub_overlord',
           avatar: '',
           online: false,
           lastSeen: 0,
@@ -828,6 +884,13 @@
         usersDB[key].role = 'Owner';
         usersDB[key].banned = false;
         usersDB[key].muted = false;
+        if (!Array.isArray(usersDB[key].pets)) usersDB[key].pets = [];
+        allPetIds.forEach(pid => {
+          if (!usersDB[key].pets.includes(pid)) usersDB[key].pets.push(pid);
+        });
+        if (!usersDB[key].equippedPet || usersDB[key].equippedPet === 'starter_cat') {
+          usersDB[key].equippedPet = 'nighthub_overlord';
+        }
         if (typeof usersDB[key].timePlayedSec !== 'number') usersDB[key].timePlayedSec = 0;
       }
       localStorage.setItem(KEY_USERS, JSON.stringify(usersDB));
@@ -983,6 +1046,7 @@
       if (tabId === 'friends') renderFriendsAndDMs();
       if (tabId === 'wheel') drawWheel();
       if (tabId === 'settings') renderSettings();
+      if (tabId === 'slope') initSlopeScene();
     }
 
     function renderAvatarHTML(user, sizeClass = 'w-9 h-9 text-xs') {
@@ -2054,6 +2118,7 @@
     window.startOrbGame = startOrbGame;
     window.crackVaultCode = crackVaultCode;
     window.playHighLow = playHighLow;
+    window.startSlopeGame = startSlopeGame;
     window.hatchEgg = hatchEgg;
     window.equipPet = equipPet;
     window.submitSharedLink = submitSharedLink;
@@ -2074,6 +2139,294 @@
     window.closeStaffModal = closeStaffModal;
     window.executeOwnerAction = executeOwnerAction;
     window.executeStaffAction = executeStaffAction;
+
+    // =========================================================================
+    // 3D NEON SLOPE ENGINE (THREE.JS + NIGHTHUB COIN & PET MULTIPLIER SYNC)
+    // =========================================================================
+    let slopeScene = null;
+    let slopeCamera = null;
+    let slopeRenderer = null;
+    let slopeBall = null;
+    let slopeRunning = false;
+    let slopeAnimId = null;
+    let slopeScore = 0;
+    let slopeBest = Number(localStorage.getItem('nighthub_slope_best') || 0);
+    let slopeSpeed = 0.65;
+    let slopeBallVelX = 0;
+    let slopeBallVelY = 0;
+    let slopePlatforms = [];
+    let slopeObstacles = [];
+    let slopeNextZ = 0;
+    const slopeKeys = { left: false, right: false };
+    window.slopeKeys = slopeKeys;
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') slopeKeys.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') slopeKeys.right = true;
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') slopeKeys.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') slopeKeys.right = false;
+    });
+
+    function initSlopeScene() {
+      const bestEl = document.getElementById('slope-best-score');
+      if (bestEl) bestEl.textContent = slopeBest;
+
+      const container = document.getElementById('slope-container');
+      const canvas = document.getElementById('slope-canvas');
+      if (!container || !canvas || typeof THREE === 'undefined') return;
+
+      if (!slopeRenderer) {
+        slopeScene = new THREE.Scene();
+        slopeScene.background = new THREE.Color(0x05050b);
+        slopeScene.fog = new THREE.FogExp2(0x05050b, 0.014);
+
+        slopeCamera = new THREE.PerspectiveCamera(65, container.clientWidth / container.clientHeight, 0.1, 200);
+        slopeRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        slopeRenderer.setSize(container.clientWidth, container.clientHeight);
+        slopeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+        slopeScene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0x34d399, 1.1);
+        dirLight.position.set(10, 25, 15);
+        slopeScene.add(dirLight);
+
+        const ballGeo = new THREE.SphereGeometry(0.75, 24, 24);
+        const ballMat = new THREE.MeshStandardMaterial({
+          color: 0x10b981,
+          emissive: 0x059669,
+          emissiveIntensity: 0.7,
+          roughness: 0.2,
+          metalness: 0.4
+        });
+        slopeBall = new THREE.Mesh(ballGeo, ballMat);
+        slopeScene.add(slopeBall);
+
+        window.addEventListener('resize', () => {
+          if (!container || !slopeRenderer || !slopeCamera) return;
+          const w = container.clientWidth;
+          const h = container.clientHeight;
+          if (w > 0 && h > 0) {
+            slopeCamera.aspect = w / h;
+            slopeCamera.updateProjectionMatrix();
+            slopeRenderer.setSize(w, h);
+          }
+        });
+      }
+
+      if (!slopeRunning) {
+        resetSlopeWorld();
+        slopeRenderer.render(slopeScene, slopeCamera);
+      }
+    }
+
+    function spawnSlopeSegment(zPos, safeStart = false) {
+      const width = safeStart ? 12 : Math.max(7.5, 11 - slopeScore * 0.02);
+      const length = 16;
+      const offsetX = safeStart ? 0 : (Math.random() - 0.5) * 5;
+      const yPos = zPos * 0.28;
+
+      const platGeo = new THREE.BoxGeometry(width, 0.6, length);
+      const platMat = new THREE.MeshStandardMaterial({
+        color: 0x0f172a,
+        emissive: 0x064e3b,
+        emissiveIntensity: 0.45,
+        roughness: 0.4
+      });
+      const platMesh = new THREE.Mesh(platGeo, platMat);
+      platMesh.position.set(offsetX, yPos, zPos);
+
+      const edges = new THREE.EdgesGeometry(platGeo);
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x10b981 });
+      const wireframe = new THREE.LineSegments(edges, lineMat);
+      platMesh.add(wireframe);
+
+      slopeScene.add(platMesh);
+      slopePlatforms.push({ mesh: platMesh, x: offsetX, y: yPos, z: zPos, width, length });
+
+      if (!safeStart) {
+        const obsCount = Math.random() > 0.45 ? 2 : 1;
+        for (let i = 0; i < obsCount; i++) {
+          const obsGeo = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+          const obsMat = new THREE.MeshStandardMaterial({
+            color: 0xf43f5e,
+            emissive: 0xe11d48,
+            emissiveIntensity: 0.85
+          });
+          const obsMesh = new THREE.Mesh(obsGeo, obsMat);
+          const ox = offsetX + (Math.random() - 0.5) * (width - 2.2);
+          const oz = zPos + (Math.random() - 0.5) * (length - 4);
+          const oy = oz * 0.28 + 1.05;
+          obsMesh.position.set(ox, oy, oz);
+          slopeScene.add(obsMesh);
+          slopeObstacles.push({ mesh: obsMesh, x: ox, y: oy, z: oz });
+        }
+      }
+    }
+
+    function resetSlopeWorld() {
+      if (!slopeScene) return;
+      slopePlatforms.forEach(p => slopeScene.remove(p.mesh));
+      slopeObstacles.forEach(o => slopeScene.remove(o.mesh));
+      slopePlatforms = [];
+      slopeObstacles = [];
+      slopeScore = 0;
+      slopeSpeed = 0.68;
+      slopeBallVelX = 0;
+      slopeBallVelY = 0;
+      slopeNextZ = 0;
+
+      for (let i = 0; i < 14; i++) {
+        spawnSlopeSegment(slopeNextZ, i < 3);
+        slopeNextZ -= 16;
+      }
+
+      if (slopeBall) {
+        slopeBall.position.set(0, 1.1, 0);
+        slopeBall.rotation.set(0, 0, 0);
+      }
+      if (slopeCamera) {
+        slopeCamera.position.set(0, 5.5, 9.5);
+        slopeCamera.lookAt(0, 0.5, -10);
+      }
+      const liveEl = document.getElementById('slope-live-score');
+      if (liveEl) liveEl.textContent = '0';
+    }
+
+    function startSlopeGame() {
+      initSlopeScene();
+      if (!slopeScene) {
+        showToast('3D graphics loading, try again in a second!', 'error');
+        return;
+      }
+      resetSlopeWorld();
+      document.getElementById('slope-overlay').classList.add('hidden');
+      slopeRunning = true;
+      cancelAnimationFrame(slopeAnimId);
+      runSlopeLoop();
+    }
+
+    function endSlopeGame() {
+      slopeRunning = false;
+      cancelAnimationFrame(slopeAnimId);
+
+      const finalDist = Math.floor(slopeScore);
+      if (finalDist > slopeBest) {
+        slopeBest = finalDist;
+        localStorage.setItem('nighthub_slope_best', String(slopeBest));
+        const bestEl = document.getElementById('slope-best-score');
+        if (bestEl) bestEl.textContent = slopeBest;
+      }
+
+      const overlay = document.getElementById('slope-overlay');
+      const titleEl = document.getElementById('slope-overlay-title');
+      const subEl = document.getElementById('slope-overlay-sub');
+      if (titleEl) titleEl.textContent = `WIPEOUT! Distance: ${finalDist}`;
+
+      if (finalDist > 0) {
+        const baseCoins = finalDist * 15;
+        awardGameCoins(baseCoins, `3D Slope (${finalDist}m)`);
+        if (subEl) subEl.textContent = `You rolled ${finalDist} meters and earned multiplied NightHub Coins!`;
+      } else if (subEl) {
+        subEl.textContent = 'Watch out for the red neon blocks and platform edges!';
+      }
+
+      if (overlay) overlay.classList.remove('hidden');
+    }
+
+    function runSlopeLoop() {
+      if (!slopeRunning) return;
+      slopeAnimId = requestAnimationFrame(runSlopeLoop);
+
+      // Forward speed increases smoothly over time
+      slopeSpeed = Math.min(1.65, slopeSpeed + 0.00035);
+      slopeBall.position.z -= slopeSpeed;
+      slopeBall.rotation.x -= slopeSpeed * 0.8;
+
+      // Left / Right steering physics
+      const steerAccel = 0.032;
+      if (slopeKeys.left) slopeBallVelX -= steerAccel;
+      if (slopeKeys.right) slopeBallVelX += steerAccel;
+      slopeBallVelX *= 0.88;
+      slopeBall.position.x += slopeBallVelX;
+      slopeBall.rotation.z -= slopeBallVelX * 0.6;
+
+      // Check platform support & gravity
+      const bz = slopeBall.position.z;
+      const bx = slopeBall.position.x;
+      let onPlatform = false;
+
+      for (let i = 0; i < slopePlatforms.length; i++) {
+        const p = slopePlatforms[i];
+        const halfW = p.width / 2 + 0.45;
+        const halfL = p.length / 2 + 0.5;
+        if (Math.abs(bx - p.x) <= halfW && Math.abs(bz - p.z) <= halfL) {
+          const surfaceY = bz * 0.28 + 1.05;
+          if (slopeBall.position.y >= surfaceY - 1.2) {
+            slopeBall.position.y = surfaceY;
+            slopeBallVelY = 0;
+            onPlatform = true;
+            break;
+          }
+        }
+      }
+
+      if (!onPlatform) {
+        slopeBallVelY -= 0.035;
+        slopeBall.position.y += slopeBallVelY;
+      }
+
+      // Check if fallen off slope
+      const expectedY = bz * 0.28;
+      if (slopeBall.position.y < expectedY - 6) {
+        endSlopeGame();
+        return;
+      }
+
+      // Check red obstacle collisions
+      for (let i = 0; i < slopeObstacles.length; i++) {
+        const o = slopeObstacles[i];
+        if (
+          Math.abs(bx - o.x) < 1.25 &&
+          Math.abs(bz - o.z) < 1.25 &&
+          Math.abs(slopeBall.position.y - o.y) < 1.25
+        ) {
+          endSlopeGame();
+          return;
+        }
+      }
+
+      // Spawn new segments ahead & clean old ones behind
+      while (slopeNextZ > bz - 190) {
+        spawnSlopeSegment(slopeNextZ, false);
+        slopeNextZ -= 16;
+      }
+      while (slopePlatforms.length && slopePlatforms[0].z > bz + 30) {
+        const oldP = slopePlatforms.shift();
+        slopeScene.remove(oldP.mesh);
+      }
+      while (slopeObstacles.length && slopeObstacles[0].z > bz + 30) {
+        const oldO = slopeObstacles.shift();
+        slopeScene.remove(oldO.mesh);
+      }
+
+      // Update live distance score
+      slopeScore = Math.max(0, Math.floor(-bz / 4));
+      const liveEl = document.getElementById('slope-live-score');
+      if (liveEl) liveEl.textContent = slopeScore;
+
+      // Smooth follow camera
+      slopeCamera.position.x += (bx * 0.75 - slopeCamera.position.x) * 0.14;
+      slopeCamera.position.y = slopeBall.position.y + 4.4;
+      slopeCamera.position.z = bz + 9.2;
+      slopeCamera.lookAt(bx * 0.5, slopeBall.position.y - 1.2, bz - 14);
+
+      slopeRenderer.render(slopeScene, slopeCamera);
+    }
 
     // Boot Application immediately (works whether DOMContentLoaded already fired or not)
     function bootNightHub() {
